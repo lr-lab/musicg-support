@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MusicG 技术支持</title>
+<style>
+  :root {
+    --bg: #1a1a2e;
+    --card: #16213e;
+    --accent: #e2b04a;
+    --text: #e8e8e8;
+    --muted: #999;
+    --border: #2a2a4a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+  }
+  .container { max-width: 560px; width: 100%; }
+
+  .header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  .header .icon {
+    width: 80px; height: 80px;
+    background: linear-gradient(135deg, #e2b04a, #d4943a);
+    border-radius: 20px;
+    margin: 0 auto 20px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px;
+    box-shadow: 0 4px 20px rgba(226,176,74,0.3);
+  }
+  .header h1 { font-size: 22px; font-weight: 600; margin-bottom: 6px; }
+  .header p { color: var(--muted); font-size: 14px; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 20px;
+  }
+  .card h2 { font-size: 16px; font-weight: 600; margin-bottom: 12px; }
+
+  .faq-item {
+    border-bottom: 1px solid var(--border);
+    padding: 14px 0;
+  }
+  .faq-item:last-child { border-bottom: none; }
+  .faq-q { font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+  .faq-a { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px; }
+  input, textarea {
+    width: 100%; padding: 12px 14px;
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 10px; color: var(--text); font-size: 14px;
+    font-family: inherit;
+    margin-bottom: 14px;
+    transition: border-color 0.2s;
+  }
+  input:focus, textarea:focus { outline: none; border-color: var(--accent); }
+  textarea { resize: vertical; min-height: 100px; }
+  button {
+    width: 100%; padding: 14px;
+    background: var(--accent); color: #1a1a2e;
+    border: none; border-radius: 12px;
+    font-size: 15px; font-weight: 600; cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  button:hover { opacity: 0.9; }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .success { color: #4ecb71; font-size: 14px; text-align: center; margin-top: 12px; display: none; }
+  .error { color: #e05555; font-size: 14px; text-align: center; margin-top: 12px; display: none; }
+
+  .footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 24px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div class="icon">&#9835;</div>
+    <h1>MusicG 技术支持</h1>
+    <p>本地音乐播放器 · 复古黑胶美学</p>
+  </div>
+
+  <div class="card">
+    <h2>常见问题</h2>
+    <div class="faq-item">
+      <div class="faq-q">如何导入音乐？</div>
+      <div class="faq-a">点击主界面左上角播放列表图标，进入播放列表后点击右上角"+"按钮，从文件 App 选择音频文件即可。支持 MP3、FLAC、WAV、AAC、M4A 等格式。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">歌词不显示怎么办？</div>
+      <div class="faq-a">播放器会自动从 lrclib.net 在线匹配歌词。如果歌词未显示，可能是该歌曲暂未被歌词库收录，或网络连接不稳定。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">支持哪些音频格式？</div>
+      <div class="faq-a">支持 iOS 原生支持的所有音频格式：MP3、AAC、ALAC、WAV、AIFF、FLAC 等。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">如何更换主题？</div>
+      <div class="faq-a">点击主界面右上角设置图标，在设置面板中可选择四种主题：石墨白、纯黑、薄荷、动态背景。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">音乐文件会占用 iCloud 空间吗？</div>
+      <div class="faq-a">不会。音乐文件存储在设备本地 Documents 目录中，不会同步到 iCloud。</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>联系我们</h2>
+    <form id="contact-form" action="https://formspree.io/f/xykokplj" method="POST">
+      <label for="email">邮箱地址</label>
+      <input type="email" id="email" name="email" placeholder="your@email.com" required>
+
+      <label for="message">反馈内容</label>
+      <textarea id="message" name="message" placeholder="请描述你遇到的问题或建议..." required></textarea>
+
+      <input type="hidden" name="_subject" value="MusicG 用户反馈">
+      <input type="text" name="_gotcha" style="display:none">
+
+      <button type="submit" id="submit-btn">发送反馈</button>
+      <div class="success" id="success-msg">反馈已发送，感谢你的支持！</div>
+      <div class="error" id="error-msg">发送失败，请稍后重试或直接发送邮件。</div>
+    </form>
+  </div>
+
+  <div class="footer">MusicG · 让本地音乐更有温度</div>
+
+</div>
+
+<script>
+  const form = document.getElementById('contact-form');
+  const btn = document.getElementById('submit-btn');
+  const success = document.getElementById('success-msg');
+  const error = document.getElementById('error-msg');
+
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    btn.disabled = true;
+    btn.textContent = '发送中...';
+    success.style.display = 'none';
+    error.style.display = 'none';
+
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      });
+      if (res.ok) {
+        success.style.display = 'block';
+        form.reset();
+      } else {
+        throw new Error();
+      }
+    } catch (_) {
+      error.style.display = 'block';
+    }
+    btn.disabled = false;
+    btn.textContent = '发送反馈';
+  });
+</script>
+</body>
+</html>
